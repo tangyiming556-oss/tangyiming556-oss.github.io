@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>徽韵楼民宿 · 入住指南</title>
+    <style>
+      :root {
+        --green-900: #23262b;
+        --green-800: #2b2e33;
+        --green-700: #3a3d42;
+        --green-100: #e9e0cb;
+        --green-50: #f3ecdb;
+        --rice: #f6f0e2;
+        --card: #fffcf4;
+        --ink: #2e2c28;
+        --muted: #756c5c;
+        --line: #ddd0b4;
+        --gold: #b23a2e;
+        --gold-soft: #f6e3dc;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--rice);
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button { font: inherit; cursor: pointer; }
+      a { color: var(--green-700); }
+
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 40px; }
+
+      /* ---------- 顶部标题区 ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        margin: 0 -16px;
+        padding: 34px 24px 64px;
+        background: linear-gradient(160deg, var(--green-700) 0%, var(--green-800) 55%, var(--green-900) 100%);
+        color: #f4efe2;
+        border-radius: 0 0 26px 26px;
+      }
+      .hero .mountains {
+        position: absolute; left: 0; right: 0; bottom: -2px;
+        width: 100%; height: 92px; display: block; pointer-events: none;
+      }
+      .tag {
+        display: inline-block;
+        padding: 3px 14px;
+        border: 1px solid rgba(244, 239, 226, .45);
+        border-radius: 999px;
+        font-size: 13px;
+        letter-spacing: .14em;
+        color: #e9e2cd;
+      }
+      .hero h1 {
+        margin: 16px 0 10px;
+        font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+        font-size: clamp(30px, 8vw, 42px);
+        font-weight: 700;
+        letter-spacing: .04em;
+        line-height: 1.25;
+      }
+      .hero p {
+        margin: 0;
+        max-width: 30em;
+        color: rgba(244, 239, 226, .88);
+        font-size: 15.5px;
+      }
+
+      /* ---------- 快捷按钮 ---------- */
+      .quick {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: -34px 0 18px;
+        position: relative;
+        z-index: 2;
+      }
+      .quick a, .quick button {
+        display: flex; align-items: center; justify-content: center; gap: 9px;
+        min-height: 56px;
+        padding: 12px 8px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(60, 70, 45, .10);
+        color: var(--green-800);
+        font-size: 16px; font-weight: 600;
+        text-decoration: none;
+        transition: transform .15s ease, box-shadow .15s ease;
+      }
+      .quick a:active, .quick button:active { transform: scale(.98); }
+      .quick svg { width: 20px; height: 20px; flex: none; color: var(--gold); }
+
+      /* ---------- 卡片 ---------- */
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 22px 22px 18px;
+        margin-bottom: 16px;
+        box-shadow: 0 3px 12px rgba(60, 70, 45, .05);
+      }
+      .card h2 {
+        display: flex; align-items: center; gap: 10px;
+        margin: 0 0 14px;
+        font-size: 19px; font-weight: 700;
+        color: var(--green-800);
+        letter-spacing: .02em;
+      }
+      .card h2 .ico {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 32px; height: 32px; flex: none;
+        border-radius: 50%;
+        background: var(--green-100);
+        color: var(--green-700);
+      }
+      .card h2 .ico svg { width: 17px; height: 17px; }
+      .card ul { margin: 0; padding: 0; list-style: none; }
+      .card li {
+        position: relative;
+        padding-left: 16px;
+        margin-bottom: 9px;
+      }
+      .card li:last-child { margin-bottom: 2px; }
+      .card li::before {
+        content: "";
+        position: absolute; left: 2px; top: .78em;
+        width: 5px; height: 5px; border-radius: 50%;
+        background: var(--gold);
+      }
+      .card li b { color: var(--green-800); }
+      .note {
+        margin: 14px 0 2px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--line);
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+
+      /* WiFi 框 */
+      .wifi-box {
+        display: flex; align-items: center; gap: 14px;
+        background: var(--green-50);
+        border: 1px solid var(--green-100);
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+      .wifi-box .rows { flex: 1; min-width: 0; line-height: 1.65; }
+      .wifi-box .label { color: var(--muted); font-size: 14px; }
+      .wifi-box .value { font-weight: 600; color: var(--green-900); word-break: break-all; }
+      .copy-btn {
+        flex: none;
+        min-height: 40px;
+        padding: 8px 18px;
+        border: none; border-radius: 999px;
+        background: var(--gold);
+        color: #fff;
+        font-size: 14.5px; font-weight: 600;
+        transition: background .15s ease, transform .15s ease;
+      }
+      .copy-btn:active { transform: scale(.96); }
+      .copy-btn.done { background: var(--green-700); }
+
+      /* 天气链接 */
+      .weather-link {
+        display: flex; align-items: center; gap: 8px;
+        min-height: 44px;
+        margin-bottom: 10px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .weather-link svg { width: 18px; height: 18px; color: var(--gold); flex: none; }
+      .weather-link .go { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 14px; white-space: nowrap; flex: none; }
+
+      /* 餐饮行 */
+      .kv { margin: 0; }
+      .kv .row {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+        padding: 9px 0;
+        border-bottom: 1px dotted var(--line);
+      }
+      .kv .row:last-child { border-bottom: none; }
+      .kv dt { color: var(--muted); flex: none; }
+      .kv dd { margin: 0; font-weight: 600; color: var(--green-900); text-align: right; }
+
+      /* 周边景点 */
+      .spots li { padding-left: 0; margin-bottom: 13px; }
+      .spots li::before { display: none; }
+      .spots .name { font-weight: 700; color: var(--green-800); }
+      .spots .desc { color: var(--muted); font-size: 15px; }
+
+      /* ---------- 页脚 ---------- */
+      footer { text-align: center; padding: 14px 0 6px; color: var(--muted); }
+      footer .ask { margin: 0 0 6px; font-size: 15px; }
+      footer .phone {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 48px;
+        padding: 6px 22px;
+        border-radius: 999px;
+        background: var(--green-800);
+        color: #f4efe2;
+        font-size: 19px; font-weight: 700; letter-spacing: .05em;
+        text-decoration: none;
+        box-shadow: 0 6px 16px rgba(29, 79, 63, .28);
+      }
+      footer .phone svg { width: 19px; height: 19px; }
+      footer .phones { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      footer .wish {
+        margin: 18px 0 0;
+        font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+        font-size: 16px; letter-spacing: .18em;
+        color: var(--green-700);
+      }
+      footer .addr { margin: 8px 0 0; font-size: 13.5px; }
+
+      /* ---------- 复制提示 ---------- */
+      .toast {
+        position: fixed; left: 50%; z-index: 50;
+        bottom: calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 16px);
+        padding: 10px 22px;
+        border-radius: 999px;
+        background: rgba(23, 63, 51, .94);
+        color: #f4efe2;
+        font-size: 15px;
+        opacity: 0; pointer-events: none;
+        transition: opacity .25s ease, transform .25s ease;
+        white-space: nowrap;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      @media (min-width: 720px) {
+        .wrap { padding: 0 24px 48px; }
+        .hero { margin: 24px -24px 0; border-radius: 26px; padding: 44px 40px 78px; }
+        .quick { grid-template-columns: repeat(4, 1fr); margin-top: -34px; }
+        .card { padding: 26px 30px 22px; }
+        .spots { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+
+      /* ---------- 徽派水墨 ---------- */
+      ::selection { background: rgba(178, 58, 46, .18); }
+      body {
+        background-color: var(--rice);
+        background-image:
+          radial-gradient(rgba(120, 100, 60, .05) 1px, transparent 1.4px),
+          linear-gradient(180deg, #f9f4e8 0%, var(--rice) 320px);
+        background-size: 22px 22px, 100% 100%;
+      }
+      a { color: #9c3226; }
+      a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+      .hero {
+        background: linear-gradient(180deg, #fcf8ee 0%, #f6f0e2 100%);
+        color: var(--ink);
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+      }
+      .hero::before {
+        content: "";
+        position: absolute; inset: 10px;
+        border: 1px solid rgba(35, 38, 43, .22);
+        pointer-events: none;
+      }
+      .tag {
+        border: 1px solid var(--gold);
+        border-radius: 3px;
+        color: #9c3226;
+        letter-spacing: .22em;
+        padding: 3px 12px 3px 16px;
+      }
+      .hero h1 { color: var(--green-900); letter-spacing: .1em; }
+      .hero p { color: #5c564a; letter-spacing: .04em; }
+
+      .quick a, .quick button {
+        border-color: #d8cbae;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(80, 64, 32, .07);
+        color: var(--green-900);
+        font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+        letter-spacing: .06em;
+      }
+      .quick a:hover, .quick button:hover { border-color: var(--gold); }
+
+      .card {
+        border-radius: 10px;
+        box-shadow: 0 1px 4px rgba(80, 64, 32, .05);
+      }
+      .card h2 {
+        color: var(--green-900);
+        font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+        letter-spacing: .08em;
+      }
+      .card h2 .ico {
+        background: var(--gold);
+        color: #fdf6ec;
+        border-radius: 5px;
+      }
+      .card li::before {
+        width: 5px; height: 5px;
+        border-radius: 1px;
+        transform: rotate(45deg);
+      }
+      .card li b { color: var(--green-900); }
+      .note { border-top: 1px dashed var(--line); }
+
+      .wifi-box {
+        background: #f4edda;
+        border: 1px dashed #cdbd97;
+        border-radius: 8px;
+      }
+      .copy-btn { border-radius: 6px; letter-spacing: .08em; }
+      .copy-btn.done { background: var(--green-900); }
+
+      .weather-link { color: var(--green-900); }
+      .kv dd { color: var(--green-900); }
+      .spots .name {
+        color: var(--green-900);
+        font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+        letter-spacing: .05em;
+      }
+      .spots .name::before {
+        content: "";
+        display: inline-block;
+        width: 6px; height: 6px;
+        margin-right: 9px;
+        vertical-align: 2px;
+        background: var(--gold);
+        border-radius: 1px;
+        transform: rotate(45deg);
+      }
+
+      footer .phone {
+        background: var(--green-900);
+        color: #f6f0e2;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(35, 38, 43, .22);
+      }
+      footer .wish {
+        display: flex; align-items: center; gap: 16px;
+        color: var(--green-800);
+      }
+      footer .wish::before, footer .wish::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+      .toast { background: rgba(35, 38, 43, .95); color: #f6f0e2; }
+
+      @media (min-width: 720px) {
+        .hero { border: 1px solid var(--line); border-radius: 6px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- 顶部标题区 -->
+      <header class="hero">
+        <span class="tag">皖南山乡 · 山居度假</span>
+        <h1>徽韵楼民宿</h1>
+        <p>位于石台县牯牛降景区附近，欢迎入住，静享一段山野慢时光。</p>
+        <svg class="mountains" viewBox="0 0 760 92" preserveAspectRatio="none" aria-hidden="true">
+          <ellipse cx="648" cy="20" rx="15" ry="10" fill="#b23a2e" opacity=".85"/>
+          <path d="M0 92 L0 64 L80 36 L150 58 L240 24 L330 52 L420 30 L510 60 L600 32 L690 56 L760 42 L760 92 Z" fill="rgba(35,38,43,.07)"/>
+          <path d="M0 92 L0 78 L100 54 L200 72 L310 46 L420 70 L530 50 L640 74 L760 60 L760 92 Z" fill="rgba(35,38,43,.12)"/>
+          <path d="M-4 70 H64 V58 H104 V48 H144 V58 H224 V46 H264 V36 H304 V46 H384 V58 H464 V44 H504 V34 H544 V44 H624 V56 H764" fill="none" stroke="#23262b" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      </header>
+
+      <!-- 快捷按钮 -->
+      <nav class="quick" aria-label="快捷操作">
+        <a href="https://uri.amap.com/search?keyword=安徽省池州市石台县大演乡新农村徽韵楼民宿" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg>
+          一键导航
+        </a>
+        <a href="tel:+8618656651818">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+          一键拨号
+        </a>
+        <button type="button" data-copy="安徽省池州市石台县大演乡新农村" data-copy-name="地址">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>复制地址</span>
+        </button>
+        <button type="button" data-copy="88888888" data-copy-name="WiFi 密码">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
+          <span>复制 WiFi 密码</span>
+        </button>
+      </nav>
+
+      <!-- 入住与网络 -->
+      <section class="card">
+        <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></span>入住与网络</h2>
+        <div class="wifi-box">
+          <div class="rows">
+            <div><span class="label">WiFi 名称：</span><span class="value">您的房间号</span></div>
+            <div><span class="label">WiFi 密码：</span><span class="value">88888888</span></div>
+          </div>
+          <button type="button" class="copy-btn" data-copy="88888888" data-copy-name="WiFi 密码">复制</button>
+        </div>
+        <p class="note">客房门锁、门禁等信息由店家在办理入住时当面告知。</p>
+      </section>
+
+      <!-- 天气与穿着 -->
+      <section class="card">
+        <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 6.5 19z"/></svg></span>天气与穿着</h2>
+        <a class="weather-link" href="https://www.weather.com.cn/weather1dn/101221705.shtml" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg>
+          点这里查看石台县实时天气：中国天气网 · 石台
+          <span class="go">打开 ›</span>
+        </a>
+        <ul>
+          <li><b>春季：</b>山区早晚温差大，备一件薄外套，防风防雨具。</li>
+          <li><b>夏季：</b>白天偏热，备防晒帽、防晒衣，山林蚊虫多，注意防蚊。</li>
+          <li><b>秋季：</b>秋高气爽，长袖加薄外套，早晚偏凉。</li>
+          <li><b>冬季：</b>山区比县城更冷，建议带厚外套做好防寒。</li>
+          <li>进山游览、徒步牯牛降请穿防滑运动鞋，日常散步选舒适平底鞋。</li>
+        </ul>
+      </section>
+
+      <!-- 客房与设施 -->
+      <section class="card">
+        <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M2 17h20"/><path d="M6 10V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg></span>客房与设施</h2>
+        <ul>
+          <li>民宿共 <b>6 间</b>客房，安静清幽，配基础洗漱用品。</li>
+          <li>客房配有小爱同学语音助手，空调、灯光等可语音控制。</li>
+          <li>洗衣机位于四楼阳光房。</li>
+          <li>游客中心接待时间：<b>08:00 – 17:00</b>。</li>
+        </ul>
+      </section>
+
+      <!-- 餐饮与美食 -->
+      <section class="card">
+        <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V2"/><path d="M6 2v20"/><path d="M20 15V2a5 5 0 0 0-4 5v6a2 2 0 0 0 2 2h2zm0 0v7"/></svg></span>餐饮与美食</h2>
+        <dl class="kv">
+          <div class="row"><dt>早餐</dt><dd>一楼餐厅</dd></div>
+          <div class="row"><dt>用餐时间</dt><dd>7:30 – 9:00</dd></div>
+          <div class="row"><dt>早餐标准</dt><dd>入住含双早</dd></div>
+          <div class="row"><dt>中餐 / 晚餐</dt><dd>联系老板</dd></div>
+        </dl>
+        <p class="note">民宿备有石台本地土菜、农家特色风味；团队用餐可提前与老板沟通。</p>
+      </section>
+
+      <!-- 周边游玩推荐 -->
+      <section class="card">
+        <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span>周边游玩推荐</h2>
+        <ul class="spots">
+          <li><span class="name">牯牛降</span><br /><span class="desc">山林徒步、溪谷风光，适合喜欢自然的游客</span></li>
+          <li><span class="name">蓬莱仙洞</span><br /><span class="desc">溶洞景观，避暑观光</span></li>
+          <li><span class="name">白石岭古村</span><br /><span class="desc">古村落休闲漫步、拍照打卡</span></li>
+          <li><span class="name">秋浦河沿线</span><br /><span class="desc">山水风光，季节性可选漂流体验</span></li>
+        </ul>
+        <p class="note">镇上超市可购石台茶叶、腊味等本地特产；各景点开放时间与票价以景区当日公示为准，路线可咨询店家。</p>
+      </section>
+
+      <!-- 入住须知 -->
+      <section class="card">
+        <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>入住须知</h2>
+        <ul>
+          <li>请按登记人数入住，不可私自增加留宿人员。</li>
+          <li>客房内请勿吸烟，不要在房间内举办聚会。</li>
+          <li>民宿暂不接待宠物，敬请谅解。</li>
+          <li>垃圾请放置房间垃圾桶，保洁定时清理。</li>
+          <li>贵重物品请自行妥善保管。</li>
+        </ul>
+      </section>
+
+      <!-- 退房提醒 -->
+      <section class="card">
+        <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3"/><path d="m16 7 3 3"/></svg></span>退房提醒</h2>
+        <ul>
+          <li>收拾好证件、手机等随身物品，不要遗漏。</li>
+          <li>关闭房间空调、灯光。</li>
+          <li>房卡交还前台即可。</li>
+        </ul>
+      </section>
+
+      <footer>
+        <p class="ask">有任何问题，随时联系店家</p>
+        <div class="phones">
+          <a class="phone" href="tel:+8618656651818">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            186 5665 1818
+          </a>
+          <a class="phone" href="tel:+8613195660019">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            131 9566 0019
+          </a>
+        </div>
+        <p class="addr">安徽省池州市石台县大演乡新农村</p>
+        <p class="wish">祝您山居愉快 · 旅途顺心</p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        var toast = document.getElementById('toast');
+        var toastTimer = null;
+
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+        }
+
+        function fallbackCopy(text) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        function copyText(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+          }
+          return Promise.resolve(fallbackCopy(text));
+        }
+
+        document.querySelectorAll('[data-copy]').forEach(function (btn) {
+          var labelEl = btn.querySelector('span') || btn;
+          var original = labelEl.textContent;
+          btn.addEventListener('click', function () {
+            var text = btn.getAttribute('data-copy');
+            var name = btn.getAttribute('data-copy-name') || '内容';
+            copyText(text).then(function (ok) {
+              if (ok) {
+                showToast(name + '已复制');
+                labelEl.textContent = '已复制 ✓';
+                btn.classList.add('done');
+                setTimeout(function () {
+                  labelEl.textContent = original;
+                  btn.classList.remove('done');
+                }, 1800);
+              } else {
+                showToast('复制失败，请长按手动复制：' + text);
+              }
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
